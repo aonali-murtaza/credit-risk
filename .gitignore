@@ -16,5 +16,8 @@ mlruns/
 .coverage
 
 # Prometheus binaries
+prometheus/
 prometheus/prometheus.exe
 prometheus/promtool.exe
+
+steps.txt
