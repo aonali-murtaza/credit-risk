@@ -1,0 +1,58 @@
+schema: '2.0'
+stages:
+  preprocessing:
+    cmd: python -m src.credit_risk.data.preprocessing
+    deps:
+    - path: data/raw/creditcard.csv
+      hash: md5
+      md5: b295872f8eed1b676d33fd34f0929f22
+      size: 4321955
+    - path: src/credit_risk/data/preprocessing.py
+      hash: md5
+      md5: 3feb2cd69393a1ff9c3833401f716b96
+      size: 1946
+    outs:
+    - path: data/processed/creditcard_processed.csv
+      hash: md5
+      md5: 8ab75477dabbe84c54c277c118092cde
+      size: 7184043
+  training:
+    cmd: python -m src.credit_risk.models.train
+    deps:
+    - path: data/processed/training_data.csv
+      hash: md5
+      md5: 34344d1406407e306da9cd8eb9448cc8
+      size: 5392979
+    - path: src/credit_risk/models/train.py
+      hash: md5
+      md5: bed1c4817a426e4d52f1ee19c5a7a7e6
+      size: 1875
+    params:
+      params.yaml:
+        model:
+          algorithm: xgboost
+          max_depth: 6
+          learning_rate: 0.05
+          n_estimators: 200
+          random_state: 42
+    outs:
+    - path: models/trained/model.pkl
+      hash: md5
+      md5: c0c2432e0ce4d2522a05a08755169f79
+      size: 199983
+  evaluation:
+    cmd: python -m src.credit_risk.evaluation.model_evaluation
+    deps:
+    - path: data/processed/training_data.csv
+      hash: md5
+      md5: 34344d1406407e306da9cd8eb9448cc8
+      size: 5392979
+    - path: models/trained/model.pkl
+      hash: md5
+      md5: c0c2432e0ce4d2522a05a08755169f79
+      size: 199983
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 37a21803037169c9eb82b8d14be10b53
+      size: 141

@@ -29,7 +29,7 @@ mlflow==3.18.1
 asyncssh==2.24.2
 
 # Data versioning
-dvc==3.63.0
+dvc==3.66
 
 # API development
 fastapi==0.128.1
@@ -52,6 +52,10 @@ pytest-cov
 # Utilities
 joblib
 openpyxl
+
+#Monitoring
+prometheus-client
+
 
 #cryptography==48.0.1
 #PyOpenSSL==24.2.1

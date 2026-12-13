@@ -1,6 +1,6 @@
 Step-1
-mkdir child_risk_prediction
-cd child_risk_prediction
+mkdir credit_risk
+cd credit_risk
 code .
 
 Step-2
@@ -37,7 +37,7 @@ src/credit_risk/__init__.py
 
 #requirements.txt
 # Data processing
-numpy==2.2.0
+numpy==2.2.6
 pandas==2.2.3
 scipy
 
@@ -47,7 +47,7 @@ seaborn
 plotly
 
 # Machine Learning
-scikit-learn==1.6.1
+scikit-learn==1.7.2
 xgboost
 lightgbm
 catboost
@@ -67,12 +67,12 @@ mlflow==3.18.1
 asyncssh==2.24.2
 
 # Data versioning
-dvc
+dvc=3.63.0
 
 # API development
-fastapi
-uvicorn
-flask
+fastapi=0.128.1
+uvicorn=0.40.1
+flask=3.1.1
 pydantic
 
 # Database
@@ -102,6 +102,186 @@ pip list
 
 git config --global user.name "Hassan Raza"
 git config --global user.email "aonalimurtaza@gmail.com"
+
+git init
+
+#create .gitignore file
+venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+
+data/raw/
+data/interim/
+data/processed/
+
+models/trained/
+mlruns/
+
+.pytest_cache/
+.coverage
+
+#First Git Commit
+git add .
+git commit -m "Initial project structure"
+
+#Create Git Repository
+#1. Open <Link url="https://github.com/" title="GitHub"/>.
+2. Create a new repository.
+3. Name it child_risk_prediction.
+4. Do not initialize another README if you already have one locally.
+5. Copy the repository URL.
+
+git remote add origin https://github.com/USERNAME/creditrisk_prediction.git
+git branch -M main
+git push -u origin main
+
+data/
+│
+├── raw/
+│   └── child_data.csv
+│
+├── interim/
+│   └── cleaned_data.csv
+│
+└── processed/
+    └── training_data.csv
+
+dvc init
+dvc add data/raw/credit_data.csv
+
+data/raw/
+│
+├── child_data.csv
+└── child_data.csv.dvc
+
+#dvc remote add -d storage s3://my-bucket/child-risk
+
+dvc push
+
+dvc status -c
+
+#Create dvc.yaml file
+stages:
+
+  preprocessing:
+    cmd: python -m child_risk.data.preprocessing
+    deps:
+      - data/raw/child_data.csv
+      - src/child_risk/data/preprocessing.py
+    outs:
+      - data/processed/training_data.csv
+
+  training:
+    cmd: python -m child_risk.models.train
+    deps:
+      - data/processed/training_data.csv
+      - src/child_risk/models/train.py
+    params:
+      - params.yaml:
+          - model
+    outs:
+      - models/trained/model.pkl
+
+  evaluation:
+    cmd: python -m child_risk.evaluation.model_evaluation
+    deps:
+      - models/trained/model.pkl
+      - data/processed/training_data.csv
+    metrics:
+      - reports/evaluation/metrics.json:
+          cache: false
+
+#Create param.yaml
+model:
+  algorithm: xgboost
+  max_depth: 6
+  learning_rate: 0.05
+  n_estimators: 200
+  random_state: 42
+
+#Execute the complete pipeline:
+dvc repro
+
+#View pipeline stages
+dvc dag
+
+#Compare experiments and results;
+dvc metrics show
+
+#Start MLflow tracking UI
+mlflow server --host 127.0.0.1 --port 5000
+
+Create:
+
+src/child_risk/tracking/mlflow_tracking.py
+
+
+import mlflow
+import mlflow.sklearn
+
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    roc_auc_score
+)
+
+def track_model(model, X_train, y_train,
+                X_test, y_test):
+
+    mlflow.set_experiment(
+        "Child_Risk_Prediction"
+    )
+
+    with mlflow.start_run():
+
+        model.fit(X_train, y_train)
+
+        predictions = model.predict(X_test)
+
+        probabilities = model.predict_proba(X_test)[:, 1]
+
+        mlflow.log_param(
+            "algorithm",
+            model.__class__.__name__
+        )
+
+        mlflow.log_metric(
+            "accuracy",
+            accuracy_score(y_test, predictions)
+        )
+
+        mlflow.log_metric(
+            "precision",
+            precision_score(y_test, predictions)
+        )
+
+        mlflow.log_metric(
+            "recall",
+            recall_score(y_test, predictions)
+        )
+
+        mlflow.log_metric(
+            "f1_score",
+            f1_score(y_test, predictions)
+        )
+
+        mlflow.log_metric(
+            "roc_auc",
+            roc_auc_score(y_test, probabilities)
+        )
+
+        mlflow.sklearn.log_model(
+            model,
+            name="child_risk_model"
+        )
+
+    return model
+
+
 
 
 

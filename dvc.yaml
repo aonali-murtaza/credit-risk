@@ -1,0 +1,31 @@
+stages:
+  preprocessing:
+    cmd: python -m src.credit_risk.data.preprocessing
+    deps:
+      - data/raw/creditcard.csv
+      - src/credit_risk/data/preprocessing.py
+    outs:
+      - data/processed/creditcard_processed.csv
+
+  training:
+    cmd: python -m src.credit_risk.models.train
+    deps:
+      - data/processed/training_data.csv
+      - src/credit_risk/models/train.py
+    params:
+      - params.yaml:
+          - model
+    outs:
+      - models/trained/model.pkl
+
+  evaluation:
+    cmd: python -m src.credit_risk.evaluation.model_evaluation
+    deps:
+      - models/trained/model.pkl
+      - data/processed/training_data.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+
+ 
