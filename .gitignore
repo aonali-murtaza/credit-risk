@@ -14,3 +14,7 @@ mlruns/
 
 .pytest_cache/
 .coverage
+
+# Prometheus binaries
+prometheus/prometheus.exe
+prometheus/promtool.exe
