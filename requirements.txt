@@ -1,0 +1,57 @@
+# Data processing
+numpy==2.2.6
+pandas==2.2.3
+scipy
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn==1.7.2
+xgboost
+lightgbm
+catboost
+
+# Deep Learning
+tensorflow
+keras
+
+# Explainable AI
+shap
+
+# Imbalanced datasets
+imbalanced-learn
+
+# Experiment tracking
+mlflow==3.18.1
+asyncssh==2.24.2
+
+# Data versioning
+dvc==3.63.0
+
+# API development
+fastapi==0.128.1
+uvicorn==0.40.0
+flask==3.1.1
+pydantic
+
+# Database
+oracledb
+sqlalchemy
+
+# Configuration
+pyyaml
+python-dotenv
+
+# Testing
+pytest
+pytest-cov
+
+# Utilities
+joblib
+openpyxl
+
+#cryptography==48.0.1
+#PyOpenSSL==24.2.1

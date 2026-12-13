@@ -1,0 +1,16 @@
+#create .gitignore file
+venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+
+data/raw/
+data/interim/
+data/processed/
+
+models/trained/
+mlruns/
+
+.pytest_cache/
+.coverage

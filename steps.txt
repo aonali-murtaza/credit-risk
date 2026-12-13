@@ -1,0 +1,107 @@
+Step-1
+mkdir child_risk_prediction
+cd child_risk_prediction
+code .
+
+Step-2
+python -m venv venv
+venv\Scripts\activate
+
+Step-3
+mkdir configs
+mkdir data
+mkdir data/raw
+mkdir data/interim
+mkdir data/processed
+mkdir models
+mkdir models/trained
+mkdir reports
+mkdir reports/figures
+mkdir reports/tables
+mkdir tests
+mkdir api
+mkdir flask_app
+mkdir src
+mkdir src/credit_risk
+mkdir src/credit_risk/data
+mkdir src/credit_risk/features
+mkdir src/credit_risk/models
+mkdir src/credit_risk/evaluation
+mkdir src/credit_risk/tracking
+mkdir src/credit_risk/utils
+mkdir .github
+mkdir .github/workflows
+
+Step-4
+src/credit_risk/__init__.py
+
+#requirements.txt
+# Data processing
+numpy==2.2.0
+pandas==2.2.3
+scipy
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn==1.6.1
+xgboost
+lightgbm
+catboost
+
+# Deep Learning
+tensorflow
+keras
+
+# Explainable AI
+shap
+
+# Imbalanced datasets
+imbalanced-learn
+
+# Experiment tracking
+mlflow==3.18.1
+asyncssh==2.24.2
+
+# Data versioning
+dvc
+
+# API development
+fastapi
+uvicorn
+flask
+pydantic
+
+# Database
+oracledb
+sqlalchemy
+
+# Configuration
+pyyaml
+python-dotenv
+
+# Testing
+pytest
+pytest-cov
+
+# Utilities
+joblib
+openpyxl
+
+cryptography==48.0.1
+PyOpenSSL==24.2.1
+
+pip install -r requirements.txt
+
+pip freeze > requirements.txt
+
+pip list
+
+git config --global user.name "Hassan Raza"
+git config --global user.email "aonalimurtaza@gmail.com"
+
+
+
