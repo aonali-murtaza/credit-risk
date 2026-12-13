@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/creditcard.csv
       hash: md5
-      md5: b295872f8eed1b676d33fd34f0929f22
-      size: 4321955
+      md5: b060c788771bcb15e502cb7183aa7649
+      size: 4320871
     - path: src/credit_risk/data/preprocessing.py
       hash: md5
       md5: 3feb2cd69393a1ff9c3833401f716b96
@@ -14,8 +14,8 @@ stages:
     outs:
     - path: data/processed/creditcard_processed.csv
       hash: md5
-      md5: 8ab75477dabbe84c54c277c118092cde
-      size: 7184043
+      md5: a8cdee595f0e8979ddda92467702d443
+      size: 7181226
   training:
     cmd: python -m src.credit_risk.models.train
     deps:
